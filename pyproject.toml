@@ -1,0 +1,26 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "topical-authority"
+version = "0.1.0"
+description = "SEO Topical Map Generator using Claude Agent SDK"
+requires-python = ">=3.12"
+dependencies = [
+    "claude-sdk",
+    "pydantic>=2.0",
+    "pydantic-settings",
+    "httpx",
+    "typer[all]",
+    "rich",
+    "anyio",
+    "streamlit",
+    "python-dotenv",
+]
+
+[project.scripts]
+topical-authority = "topical_authority.cli:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/topical_authority"]
